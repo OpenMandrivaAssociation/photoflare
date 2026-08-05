@@ -9,15 +9,25 @@ License:        GPL3
 Group:          Graphics
 URL:            https://photoflare.io/
 Source0:        https://github.com/PhotoFlare/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
-BuildRequires:  qt5-devel
-BuildRequires:  qt5-qtbase-devel
+BuildRequires:	cmake(Qt6)
+BuildRequires:	qmake-qt6
+BuildRequires:	cmake(ECM)
+BuildRequires:  cmake(Qt6Concurrent)
+BuildRequires:  cmake(Qt6Core)
+BuildRequires:  cmake(Qt6Gui)
+BuildRequires:	cmake(Qt6QICNSPlugin)
+BuildRequires:  cmake(Qt6LinguistTools)
+BuildRequires:  cmake(Qt6Linguist)
+BuildRequires:  cmake(Qt6Multimedia)
+BuildRequires:  cmake(Qt6PrintSupport)
+BuildRequires:  cmake(Qt6Quick)
+BuildRequires:  cmake(Qt6Qml)
+BuildRequires:  cmake(Qt6QmlCore)
+BuildRequires:  cmake(Qt6Sql)
 BuildRequires:  desktop-file-utils
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  pkgconfig(GraphicsMagick)
-BuildRequires:  qmake5
 BuildRequires:  rpm-helper
-BuildRequires:  qt5-qttools
-BuildRequires:  qt5-qttranslations
 BuildRequires:  qt5-linguist-tools
 
 %description
@@ -27,7 +37,7 @@ Quick, simple but powerful Cross Platform image editor.
 %autosetup -p1
 
 %build
-%qmake_qt5 PREFIX=/usr
+qmake-qt6 PREFIX=/usr
 %make_build
 
 %install
