@@ -9,6 +9,7 @@ License:        GPL3
 Group:          Graphics
 URL:            https://photoflare.io/
 Source0:        https://github.com/PhotoFlare/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
+BuildRequires:  make
 BuildRequires:	cmake(Qt6)
 BuildRequires:	qmake-qt6
 BuildRequires:	cmake(ECM)
